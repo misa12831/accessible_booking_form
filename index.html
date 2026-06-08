@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="headTitle">Tillgänglig Vaccinationsbokning</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="fav.png" type="image/x-icon">
+</head>
+
+<body>
+  <!-- Skip link -->
+  <a href="#main" class="skip-link"  data-i18n="skipTitle">Gå vidare till innehåll</a>
+
+  <header>
+    <h1 id="h1" data-i18n="headerTitle">Vaccinationsbokning</h1>
+    <button id="toggleLightModeButton" aria-pressed="false" data-i18n="darkModeToggle">Mörkt läge</button>
+    <select name="languageSelection" title="Språk" id="langSelect">
+        <option title="svenska" value="sv">Svenska</option>
+        <option title="english" value="en">English</option>
+    </select>
+  </header>
+
+  <main id="main">
+    <nav aria-label="Progress">
+      <ol id="progressList" class="progress">
+        <li id="progressStepOne" data-i18n="listStepOne" aria-current="step"></li>
+        <li id="progressStepTwo" data-i18n="listStepTwo"></li>
+        <li id="progressStepThree" data-i18n="listStepThree"></li>
+        <li id="progressStepFour" data-i18n="listStepFour"></li>
+      </ol>
+    </nav>
+    
+    <!-- Live region for announcements -->
+    <div id="aria-live" aria-live="polite" class="visually-hidden"></div>
+
+    <section id="step-container">
+      <form id="personal-form" novalidate>
+        <h2 data-i18n="headerStepOne">1. Personuppgifter</h2>
+        <div id="error-summary" tabindex="-1" hidden>
+          <h3 data-i18n="formError">Formuläret innehåller fel.</h3>
+          <ul></ul>
+        </div>
+
+        <div class="form-group">
+          <label for="name"  data-i18n="nameLabel">Namn</label>
+          <input id="name" name="name" type="text" required
+                aria-describedby="name-help" />
+          <span id="name-help" hidden data-i18n="nameRequired" ></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email" data-i18n="emailLabel">Email</label>
+          <input id="email" name="email" type="email" required 
+                aria-describedby="email-help" />
+            <span id="email-help" hidden data-i18n="emailRequired" ></span>
+        </div>
+
+        <button type="submit" data-i18n="continue"></button>
+      </form>
+
+      <section id="booking-step" hidden>
+        <h2 data-i18n="selectTime">2. Bokning</h2>
+
+        <label for="date" data-i18n="chooseDate">Datum</label>
+        <input type="date" id="date" />
+
+        <button type="button" id="first-available" aria-describedby="first-available-helper" data-i18n="firstAvailableButton"></button>
+        <span id="first-available-helper" data-i18n="firstAvailableSpan" hidden></span>
+        <div role="radiogroup" aria-labelledby="times-heading" id="time-group" aria-describedby="time-error">
+          <h3 id="times-heading" data-i18n="availableSlots">Tillgängliga tider</h3>
+            <div class="timeslots">
+                <button type="button" class="slot" aria-checked="false" role="radio">07:30</button>
+                <button type="button" class="slot" aria-checked="false" role="radio">08:00</button>
+                <button type="button" class="slot" aria-checked="false" role="radio">08:30</button>
+                <button type="button" class="slot" aria-checked="false" role="radio">09:00</button>
+                <button type="button" class="slot" aria-checked="false" role="radio">09:30</button>
+                <button type="button" class="slot" aria-checked="false" role="radio">10:00</button>
+                <button type="button" class="slot" aria-checked="false" role="radio">10:30</button>
+                <button type="button" class="slot" aria-checked="false" role="radio">11:00</button>
+                <button type="button" class="slot" aria-checked="false" role="radio">11:30</button>
+                <button type="button" class="slot" aria-checked="false" role="radio">13:00</button>
+                <button type="button" class="slot" aria-checked="false" role="radio">13:30</button>
+                <button type="button" class="slot" aria-checked="false" role="radio">14:00</button>
+                <button type="button" class="slot" aria-checked="false" role="radio">14:30</button>
+                <button type="button" class="slot" aria-checked="false" role="radio">15:00</button>
+                <button type="button" class="slot" aria-checked="false" role="radio">15:30</button>
+            </div>
+            <p id="time-error" role="alert" data-i18n="selectTime" hidden></p>
+        </div>
+        <button id="to-personal-form" data-i18n="back" class="backButton"></button>
+        <button id="to-review" data-i18n="continue"></button>
+      </section>
+
+      <section id="review-step" hidden>
+        <h2 data-i18n="headerVerifyDetails">Kontrollera dina uppgifter</h2>
+        <div id="review-content"></div>
+        <button id="to-booking-step" data-i18n="back" class="backButton"></button>
+        <button id="confirm" data-i18n="confirmBooking"></button>
+      </section>
+
+      <section id="confirmation-step" hidden>
+        <h2 data-i18n="headerConfirmation">Bokning genomför</h2>
+        <p id="confirmMessage" data-i18n="confirmationParagraph"></p>
+        <p id="emailMock" data-i18n="bookingEmailMock" hidden></p>
+      </section>
+
+    </section>
+  </main>
+  <script src="./application.js"></script>
+</body>
+</html>
+
