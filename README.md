@@ -9,8 +9,8 @@ I also gained insights about accessibilty testing, built-in functionality in bro
 
 # Usage/Demo:
 Github pages: 
-https://misa12831.github.io/accessible-booking-form/
+https://misa12831.github.io/accessible_booking_form/
 
 Local download: 
-1) git clone https://github.com/misa12831/accessible-booking-form.git
+1) git clone https://github.com/misa12831/accessible_booking_form.git
 2) Open index.html in browser
